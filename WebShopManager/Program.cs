@@ -26,6 +26,13 @@ namespace WebShopManager
                     Console.WriteLine("========================================\r\n            IMPORT EREDMENY\r\n=========================================\r\n");
                     if (DatabaseService.DatabaseServiceFun(dbPath))
                     {
+
+                        //termek szama
+                        //kategoriak szama
+                        //vasarlok szama
+                        //rendelesek szama
+                        //rendelesi tetelek szama
+
                         Console.WriteLine("-----------------------------------------\r\nAdatbazisba mentes: SIKERES\r\n-----------------------------------------\r\n");
                         Console.WriteLine("\n\nA feldolgozas befejezodott!");
                         Console.Write("Nyomj ENTER-t a folytatashoz...");
@@ -43,27 +50,106 @@ namespace WebShopManager
 
                         if (UserInputKimutatasok == 1)
                         {
+                            Console.WriteLine("\n\n=========================================\r\n            TERMEKEK ARSTATISZTIKAJA\r\n=========================================\r\n");
+                            Console.WriteLine("\nLEGDRAGABB TERMEK\r\n-----------------------------------------");
+                            //termek neve
+                            //kategoria
+                            //ar
+                            Console.WriteLine("\nLEGOLCSOBB TERMEK\r\n-----------------------------------------");
+                            //termek neve
+                            //kategoria
+                            //ar
+                            Console.WriteLine("\n-----------------------------------------");
+                            //atlagos termekar
+                            Console.WriteLine("\n-----------------------------------------");
 
                         }
                         if (UserInputKimutatasok == 2)
                         {
+                            Console.WriteLine("=========================================\r\n            RENDELESI STATISZTIKA\r\n=========================================");
+                            Console.WriteLine("\nLEGNAGYOBB RENDELES\r\n-----------------------------------------");
+                            //rendeles azonosito
+                            //vasarlo
+                            //datum
+                            //vegosszeg
+
+                            Console.WriteLine("\nLEGKISEBB RENDELES\r\n-----------------------------------------");
+                            //rendeles azonosito
+                            //vasarlo
+                            //datum
+                            //vegosszeg
+
+                            Console.WriteLine("\n-----------------------------------------");
+                            //atlagos rendelesi ertek
+                            Console.WriteLine("\n-----------------------------------------");
 
                         }
                         if (UserInputKimutatasok == 3)
                         {
-
+                            Console.WriteLine("\n\n=========================================\r\n            VASARLOI OSSZESITES\r\n=========================================\r\n");
+                            Console.WriteLine("Nev       Telepules       Rendelesek       Osszesen");
+                            Console.WriteLine("-------------------------------------------------------------");
+                            //adatok .....
+                            Console.WriteLine("-------------------------------------------------------------");
                         }
                         if (UserInputKimutatasok == 4)
                         {
+                            Console.WriteLine("\n\n=========================================\r\n            TERMEKEK SZURESE\r\n=========================================\r\n");
+                            //min ar
+                            //max ar
 
+                            Console.WriteLine("Rendezes:");
+                            Console.WriteLine("1 - Novekvo ar szerint\r\n2 - Csokkeno ar szerint");
+                            Console.Write("Valasztas: ");
+                            int UserInputFilter = int.Parse(Console.ReadLine());
+
+                            Console.WriteLine("\n\n=========================================\r\n            TALALATOK\r\n=========================================\r\n");
+                            Console.WriteLine("Kod       Termek neve       Kategoria       Ar");
+                            Console.WriteLine("------------------------------------------------------");
+                            // adatok .....
+                            Console.WriteLine("------------------------------------------------------");
+                            //talalatok szama
                         }
                         if (UserInputKimutatasok == 5)
                         {
+                            Console.WriteLine("\n\n=========================================\r\n            VASARLOI RENDELESEK\r\n=========================================\r\n");
+                            Console.WriteLine("Add meg a vasarlo e-mail-cimet:");
+                            int UserInputEmail = int.Parse(Console.ReadLine());
+
+                            //adatok
+
+                            Console.WriteLine("---------------------------------------------------------");
+                            Console.WriteLine("Rendeles      Datum      Termekek szama      Vegosszeg");
+                            Console.WriteLine("---------------------------------------------------------");
+                            //adatok
+                            Console.WriteLine("---------------------------------------------------------");
+
+                            //rendelesek szama
+                            //osszes vasarlas
+                            Console.WriteLine("---------------------------------------------------------");
 
                         }
                         if (UserInputKimutatasok == 6)
                         {
+                            Console.WriteLine("\n\n=========================================\r\n            WEBSHOP SZTATISZTIKA\r\n=========================================\r\n");
+                            //osszes rendeles
+                            //osszes rendelesi tetel
+                            //osszes bevetel
+                            //atlagos rendelesi ertek
 
+                            Console.WriteLine("---------------------------------------------------------");
+                            Console.WriteLine("LEGNEPSZERUBB TERMEK");
+                            Console.WriteLine("---------------------------------------------------------");
+                            //adat
+                            //eladott mennyiseg
+
+                            Console.WriteLine("---------------------------------------------------------");
+                            Console.WriteLine("LEGAKTIVABB VASARLO");
+                            Console.WriteLine("---------------------------------------------------------");
+                            //nev
+                            //rendelesek szama
+
+                            Console.WriteLine("=========================================");
                         }
                         if (UserInputKimutatasok == 0)
                         {
