@@ -17,6 +17,9 @@ namespace WebShop.Logic
             using(MySqlConnection conn = new MySqlConnection(dbPath))
             {
                 conn.Open();
+                
+
+
                 return true;
             }
         }

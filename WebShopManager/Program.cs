@@ -12,37 +12,70 @@ namespace WebShopManager
     {
         static void Main(string[] args)
         {
-            string dbPath = "server=localhost;port=33047;database=webshop;uid=root";
-            Console.WriteLine("=========================================\r\n            WEBSHOP MANAGER\r\n=========================================");
-            Console.WriteLine("1. CSV-adatok importálása\r\n2. Kimutatások\r\n0. Kilépés");
-            Console.Write("Válassz műveletet: ");
-            int UserInput = int.Parse(Console.ReadLine());
+            string dbPath = "server=localhost;port=3307;database=webshop;uid=root";
 
-            if (UserInput == 1)
+            while (true)
             {
-                Console.WriteLine("========================================\r\n            IMPORT EREDMENY\r\n=========================================\r\n");
+                Console.WriteLine("\n\n=========================================\r\n            WEBSHOP MANAGER\r\n=========================================");
+                Console.WriteLine("1. CSV-adatok importálása\r\n2. Kimutatások\r\n0. Kilépés");
+                Console.Write("Válassz műveletet: ");
 
-                if (DatabaseService.DatabaseServiceFun(dbPath))
+                int UserInput = int.Parse(Console.ReadLine());
+                if (UserInput == 1)
                 {
-                    Console.WriteLine("-----------------------------------------\r\nAdatbazisba mentes: SIKERES\r\n-----------------------------------------\r\n");
+                    Console.WriteLine("========================================\r\n            IMPORT EREDMENY\r\n=========================================\r\n");
+                    if (DatabaseService.DatabaseServiceFun(dbPath))
+                    {
+                        Console.WriteLine("-----------------------------------------\r\nAdatbazisba mentes: SIKERES\r\n-----------------------------------------\r\n");
+                        Console.WriteLine("\n\nA feldolgozas befejezodott!");
+                        Console.Write("Nyomj ENTER-t a folytatashoz...");
+                        Console.ReadLine();
+                    }
                 }
+                if (UserInput == 2)
+                {
+                    while (true)
+                    {
+                        Console.WriteLine("\n\n=========================================\r\n            KIMUTATASOK\r\n=========================================\r\n");
+                        Console.WriteLine("1. Legdragabb es legolcsobb termek\r\n2. Legnagyobb es legkisebb rendeles\r\n3. Vasarlok osszesitett vasarlasa\r\n4. Termekek rendezese es szurese\r\n5. Rendelesek keresese vasarlo alapjan\r\n6. Rendelesi statisztika\r\n0. Vissza");
+                        Console.Write("\nValassz muveletet: ");
+                        int UserInputKimutatasok = int.Parse(Console.ReadLine());
 
-                //                          correct csv output test (ghostcode)
-                //List<OrderItem> listOrderItems = CsvReader.ReadOrdersCsv(@"C:\Users\podluk956\Downloads\WebShop-Manager\WebShop.Logic\Data\orders.csv");
+                        if (UserInputKimutatasok == 1)
+                        {
 
-                //foreach (var item in listOrderItems)
-                //{
-                //    Console.WriteLine($"{item.Order.OrderNumber} {item.Order.OrderDate:yyyy-MM-dd} {item.Order.Customer.CustomerName} {item.Order.Customer.Email} | {item.Product.ProductCode} ({item.Quantity} db)");
-                //}
+                        }
+                        if (UserInputKimutatasok == 2)
+                        {
 
-                //List<Product> listProduct = CsvReader.ReadProductsCsv(@"C:\Users\podluk956\Downloads\WebShop-Manager\WebShop.Logic\Data\products.csv");
-                //foreach (var product in listProduct)
-                //{
-                //    Console.WriteLine($"{product.ProductCode} {product.ProductName} {product.Category.CategoryName} {product.Unit} {product.ListPrice}");
-                //}
+                        }
+                        if (UserInputKimutatasok == 3)
+                        {
+
+                        }
+                        if (UserInputKimutatasok == 4)
+                        {
+
+                        }
+                        if (UserInputKimutatasok == 5)
+                        {
+
+                        }
+                        if (UserInputKimutatasok == 6)
+                        {
+
+                        }
+                        if (UserInputKimutatasok == 0)
+                        {
+                            break;
+                        }
+                    }
+                }
+                if (UserInput == 0)
+                {
+                    Environment.Exit(0);
+                }
             }
-                Console.ReadKey();
         }
-
     }
 }
