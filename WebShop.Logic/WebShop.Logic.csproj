@@ -57,5 +57,8 @@
     <None Include="Data\orders.csv" />
     <None Include="Data\products.csv" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="Sql Scripts\SqlScript.sql" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

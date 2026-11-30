@@ -12,6 +12,5 @@ namespace WebShop.DTO
         public string OrderNumber { get; set; } = string.Empty;
         public DateTime OrderDate { get; set; }
         public Customer Customer { get; set; }
-        public List<OrderItem> Items { get; set; } = new List<OrderItem>();
     }
 }

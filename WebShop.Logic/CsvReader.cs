@@ -40,9 +40,9 @@ namespace WebShop.Logic
             }
         }
 
-        public static List<Order> ReadOrdersCsv(string path)
+        public static List<OrderItem> ReadOrdersCsv(string path)
         {
-            var orders = new List<Order>();
+            var orderItems = new List<OrderItem>();
 
             using (var olvasott = new StreamReader(path))
             {
@@ -64,18 +64,12 @@ namespace WebShop.Logic
                         City = splittedrow[4]
                     };
 
-                    var order = orders.FirstOrDefault(o => o.OrderNumber == splittedrow[0]);
-                    if (order == null)
+                    var order = new Order
                     {
-                        order = new Order
-                        {
-                            OrderNumber = splittedrow[0],
-                            OrderDate = date,
-                            Customer = customer,
-                            Items = new List<OrderItem>()
-                        };
-                        orders.Add(order);
-                    }
+                        OrderNumber = splittedrow[0],
+                        OrderDate = date,
+                        Customer = customer
+                    };
 
                     var item = new OrderItem
                     {
@@ -85,10 +79,11 @@ namespace WebShop.Logic
                         UnitPrice = unitPrice
                     };
 
-                    order.Items.Add(item);
+                    orderItems.Add(item);
                 }
-                return orders;
+                return orderItems;
             }
         }
+
     }
 }
