@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WebShop.DTO
 {
-    internal class OrderItem
+    public class OrderItem
     {
         public Order Order { get; set; }
         public Product Product { get; set; }

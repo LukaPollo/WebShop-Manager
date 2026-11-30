@@ -49,5 +49,15 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WebShop.DTO\WebShop.DTO.csproj">
+      <Project>{6043c37a-a8b2-40b6-ae57-3f2938487bc4}</Project>
+      <Name>WebShop.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WebShop.Logic\WebShop.Logic.csproj">
+      <Project>{c80e5372-4bdb-43b6-b1dd-10ec239a5d20}</Project>
+      <Name>WebShop.Logic</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

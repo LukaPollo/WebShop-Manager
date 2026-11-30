@@ -6,14 +6,13 @@ using System.Threading.Tasks;
 
 namespace WebShop.DTO
 {
-    internal class Product
+    public class Product
     {
         public int ProductId { get; set; }
         public string ProductCode { get; set; } = string.Empty;
         public string ProductName { get; set; } = string.Empty;
-        public string Category { get; set; } = string.Empty;
+        public Category Category { get; set; }
         public string Unit { get; set; } = string.Empty;
         public decimal ListPrice { get; set; }
-
     }
 }

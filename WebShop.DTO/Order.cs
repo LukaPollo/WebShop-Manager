@@ -6,11 +6,12 @@ using System.Threading.Tasks;
 
 namespace WebShop.DTO
 {
-    internal class Order
+    public class Order
     {
         public int OrderId { get; set; }
-        public int OrderNumber { get; set; }
+        public string OrderNumber { get; set; } = string.Empty;
         public DateTime OrderDate { get; set; }
         public Customer Customer { get; set; }
+        public List<OrderItem> Items { get; set; } = new List<OrderItem>();
     }
 }
